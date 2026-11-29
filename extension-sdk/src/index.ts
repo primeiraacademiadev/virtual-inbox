@@ -114,8 +114,8 @@ function prefixMatches(prefix: string, path: string): boolean {
 function parsePath(path: string): { pathname: string; query: Record<string, string> } {
   // A relative path is mandatory; a full URL must never influence routing.
   if (!path.startsWith("/") || path.startsWith("//")) throw new TypeError("Invalid request path");
-  const url = new URL(path, "http://extension.invalid");
-  if (url.origin !== "http://extension.invalid") throw new TypeError("Invalid request origin");
+  const url = new URL(path, "https://extension.invalid");
+  if (url.origin !== "https://extension.invalid") throw new TypeError("Invalid request origin");
   const query: Record<string, string> = {};
   for (const [key, value] of url.searchParams) query[key] = value;
   return { pathname: url.pathname, query };

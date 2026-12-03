@@ -20,12 +20,12 @@
     "test:all": "node testing/scripts/run-managed.mjs test:all"
   },
   "dependencies": {
-    "nodemailer": "^10.6.0",
+    "nodemailer": "^10.6.1",
     "postal-mime": "^4.2.1",
-    "smtp-server": "3.21.5"
+    "smtp-server": "3.21.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/smtp-server": "^3.5.13",
     "c8": "^12.0.0",
     "prettier": "3.10.1",

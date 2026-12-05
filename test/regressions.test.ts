@@ -3,14 +3,23 @@ import assert from "node:assert/strict";
 import { Sandbox } from "../src/core.js";
 import { config } from "../src/config.js";
 
-test("observer renewal honors configured TTL", () => {
+test("observer renewal honors configured TTL", (t) => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
   const sandbox = new Sandbox();
   const o = sandbox.newObserver();
   const value = sandbox.observers.get(o.observerId)!;
-  value.expiresAt = Date.now() + 1;
+  const ttl = config.observerTtl * 1000;
+  assert.equal(value.expiresAt, now + ttl);
+
+  // Renew exactly one millisecond before expiration, with no wall-clock race.
+  now = value.expiresAt - 1;
   sandbox.observer(o.observerId);
-  const diff = value.expiresAt - Date.now();
-  assert.ok(diff > config.observerTtl * 1000 - 1000 && diff <= config.observerTtl * 1000);
+  assert.equal(value.expiresAt, now + ttl);
+
+  // The renewed observer remains valid until its new expiration boundary.
+  now = value.expiresAt;
+  assert.throws(() => sandbox.observer(o.observerId), { status: 404 });
 });
 test("expired observer does not affect delivery and retained subscription can be inspected without renewal", () => {
   const sandbox = new Sandbox();
